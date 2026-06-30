@@ -1,0 +1,295 @@
+{
+  "info": {
+    "_postman_id": "621f4513-9988-43cc-844e-df66e465aa48",
+    "name": "resful-booker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55534736",
+    "_collection_link": "https://go.postman.co/collection/55534736-621f4513-9988-43cc-844e-df66e465aa48?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "docs",
+      "item": [
+        {
+          "name": "auth",
+          "item": [
+            {
+              "name": "validate",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"token\": \"k8an3huoypc4SryN\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{bookerBaseUrl}}/auth/validate",
+                  "host": [
+                    "{{bookerBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "validate"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "logout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"token\": \"k8an3huoypc4SryN\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{bookerBaseUrl}}/auth/logout",
+                  "host": [
+                    "{{bookerBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "login",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"password\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{bookerBaseUrl}}/auth/login",
+                  "host": [
+                    "{{bookerBaseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "item": [
+        {
+          "name": "auth",
+          "item": [
+            {
+              "name": "LG1-login success",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200); //accertion\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Token is present in the response\", function () {\r",
+                      "    pm.response.to.have.jsonBody('token'); //assertion\r",
+                      "    let responseBody = pm.response.json();\r",
+                      "    console.log(\"token: \"+ responseBody.token);\r",
+                      "    pm.expect(responseBody.token).to.be.a (\"string\"); //assertion\r",
+                      "\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"password\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{bookerBaseUrl}}/api/auth/login",
+                  "host": [
+                    "{{bookerBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "LG1-login with username is empty",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP code is 401\", function () {\r",
+                      "    pm.response.to.have.status(401); //accertion\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Should show error message as \\\"Invalid credentials\\\"\", function () {\r",
+                      "    pm.response.to.have.jsonBody('error'); //assertion\r",
+                      "    let responseBody = pm.response.json();\r",
+                      "    console.log(\"error message: \"+ responseBody.token);\r",
+                      "    pm.expect(responseBody.error ).equal(\"Invalid credentials\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"\",\r\n  \"password\": \"password\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{bookerBaseUrl}}/api/auth/login",
+                  "host": [
+                    "{{bookerBaseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "booking",
+      "item": [
+        {
+          "name": "crreate booking",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"bookingid\": 5,\r\n  \"roomid\": 9,\r\n  \"firstname\": \"Dat\",\r\n  \"lastname\": \"Nguyen\",\r\n  \"depositpaid\": true,\r\n  \"email\": \"DatNguyen@example.com\",\r\n  \"phone\": \"076530750512\",\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-06-24\",\r\n    \"checkout\": \"2026-06-25\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/booking/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "booking",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "item": [
+        {
+          "name": "create room",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"roomid\": 9,\r\n  \"roomName\": \"VIP\",\r\n  \"type\": \"Double\",\r\n  \"accessible\": true,\r\n  \"image\": \"\",\r\n  \"description\": \"VIP Room\",\r\n  \"features\": [\r\n    \"WiFi\"\r\n  ],\r\n  \"roomPrice\": 200\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3003/api/room",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3003",
+              "path": [
+                "api",
+                "room"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
